@@ -1,0 +1,49 @@
+<div class="container">
+  <h2>Reserva de Viagem</h2>
+
+  <form [formGroup]="viagemForm" (ngSubmit)="enviarFormulario()">
+    <!-- Destino -->
+    <div class="campo">
+      <label>Destino:</label>
+      <select formControlName="destino" [ngClass]="{'invalido': campoInvalido('destino')}">
+        <option value="">Selecione...</option>
+        <option *ngFor="let d of destinos" [value]="d">{{ d }}</option>
+      </select>
+      <small *ngIf="campoInvalido('destino')">O destino é obrigatório.</small>
+    </div>
+
+    <!-- Data de ida -->
+    <div class="campo">
+      <label>Data de Ida:</label>
+      <input type="date" formControlName="dataIda" [ngClass]="{'invalido': campoInvalido('dataIda')}">
+      <small *ngIf="campoInvalido('dataIda')">A data de ida é obrigatória.</small>
+    </div>
+
+    <!-- Data de volta -->
+    <div class="campo">
+      <label>Data de Volta:</label>
+      <input type="date" formControlName="dataVolta" [ngClass]="{'invalido': campoInvalido('dataVolta')}">
+      <small *ngIf="campoInvalido('dataVolta')">A data de volta é obrigatória.</small>
+      <small *ngIf="dataVoltaInvalida">A data de volta deve ser posterior à data de ida.</small>
+    </div>
+
+    <!-- Passageiros -->
+    <div class="campo">
+      <label>Número de Passageiros:</label>
+      <input type="number" formControlName="passageiros" [ngClass]="{'invalido': campoInvalido('passageiros')}">
+      <small *ngIf="campoInvalido('passageiros')">O número de passageiros é obrigatório.</small>
+      <small *ngIf="passageirosInvalidos">O número de passageiros deve estar entre 1 e 5.</small>
+    </div>
+
+    <!-- Email -->
+    <div class="campo">
+      <label>E-mail de Contato:</label>
+      <input type="email" formControlName="email" [ngClass]="{'invalido': campoInvalido('email')}">
+      <small *ngIf="campoInvalido('email')">Insira um e-mail válido.</small>
+    </div>
+
+    <button type="submit" [disabled]="viagemForm.invalid || dataVoltaInvalida || passageirosInvalidos">
+      Enviar
+    </button>
+  </form>
+</div>
